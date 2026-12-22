@@ -8,6 +8,9 @@
   --accent: #f0a43a;
   --border: #2a2d31;
   --focus: #f0a43a;
+  /* The logo's own orange on the site's two themes; the palettes below paint it in their accent. */
+  --logo-edge: #f97316;
+  --logo-shadow: #f59e0b;
   --font:
     "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: dark;
@@ -55,6 +58,15 @@
   --border: #12301a;
   --focus: #00ff41;
   color-scheme: dark;
+}
+
+:root:is(
+  [data-theme="dracula"],
+  [data-theme="gruvbox"],
+  [data-theme="matrix"]
+) {
+  --logo-edge: var(--accent);
+  --logo-shadow: var(--accent);
 }
 
 * {
@@ -704,23 +716,23 @@ html:not(.js) .back {
 
 .banner {
   display: block;
-  height: clamp(64px, 12vw, 104px);
+  height: clamp(72px, 22vw, 91px);
   width: auto;
   max-width: 100%;
   margin: 18px 0 14px;
   color: var(--accent);
 }
-.banner .rack,
-.banner .blocks,
-.banner .led {
+.banner .rack {
   fill: currentColor;
 }
 .banner .shadow {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  opacity: 0.55;
+  fill: var(--logo-shadow);
+  opacity: 0.75;
 }
+.banner .edge {
+  fill: var(--logo-edge);
+}
+.banner .blocks,
 .banner .led {
   fill: var(--fg);
 }
