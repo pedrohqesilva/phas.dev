@@ -9,7 +9,15 @@ import {
   stack,
   type Lang,
 } from "./content.ts";
-import { ART } from "./banner.ts";
+
+// PHAS in "ANSI Shadow" block letters: the logo, for a terminal.
+const ART = `
+██████╗ ██╗  ██╗ █████╗ ███████╗
+██╔══██╗██║  ██║██╔══██╗██╔════╝
+██████╔╝███████║███████║███████╗
+██╔═══╝ ██╔══██║██╔══██║╚════██║
+██║     ██║  ██║██║  ██║███████║
+╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝`;
 
 const ESC = "\x1b[";
 const paint = (code: string) => (s: string) => `${ESC}${code}m${s}${ESC}0m`;

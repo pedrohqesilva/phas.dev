@@ -80,7 +80,7 @@ export default defineConfig({
           writeFileSync(resolve(dist, name), body);
 
         // Offline mode: the manifest, then a service worker that keeps the pages (fetched by address) and
-        // the files they use; not the ones only robots and sharing read.
+        // the files they use; not the ones only robots, sharing and the e-mail signature read.
         writeFileSync(resolve(dist, "manifest.webmanifest"), manifest());
         const all = readdirSync(dist, { recursive: true, withFileTypes: true })
           .filter((f) => f.isFile())
@@ -89,6 +89,7 @@ export default defineConfig({
           (f) =>
             /\.(js|css|woff2|svg|png|webmanifest)$/.test(f) &&
             f !== "/og.png" &&
+            f !== "/logo-phas-pixel.png" &&
             f !== "/sw.js",
         );
         const version = createHash("sha256");
