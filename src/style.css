@@ -8,7 +8,8 @@
   --accent: #f0a43a;
   --border: #2a2d31;
   --focus: #f0a43a;
-  /* The logo's own orange on the site's two themes; the palettes below paint it in their accent. */
+  /* The logo: letters in the accent, outlined in its own orange. The other themes outline it in their accent. */
+  --logo-fill: var(--accent);
   --logo-edge: #f97316;
   --logo-shadow: #f59e0b;
   --font:
@@ -24,6 +25,7 @@
   --accent: #9a5200;
   --border: #d3d4d1;
   --focus: #9a5200;
+  --logo-fill: #fff;
   color-scheme: light;
 }
 
@@ -61,6 +63,7 @@
 }
 
 :root:is(
+  [data-theme="light"],
   [data-theme="dracula"],
   [data-theme="gruvbox"],
   [data-theme="matrix"]
@@ -732,7 +735,9 @@ html:not(.js) .back {
 .banner .edge {
   fill: var(--logo-edge);
 }
-.banner .blocks,
+.banner .blocks {
+  fill: var(--logo-fill);
+}
 .banner .led {
   fill: var(--fg);
 }
